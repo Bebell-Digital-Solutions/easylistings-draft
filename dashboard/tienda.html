@@ -1,0 +1,2834 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+
+
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+   <script src="https://unpkg.com/lucide@latest"></script> 
+
+
+
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              pink: '#d91670',
+              pinkHover: '#be1260',
+              pinkLight: '#f48fb1',
+              navy: '#0f172a',
+              bg: '#fbfcfe',
+              border: '#e5e7eb',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+
+
+
+
+<style>
+ body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fbfcfe;
+      color: #0f172a;
+    }
+    
+
+    /* Interactive Button Hover Animations */
+    .btn-interactive {
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    
+    .btn-interactive:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px -3px rgba(15, 23, 42, 0.12), 0 3px 6px -2px rgba(15, 23, 42, 0.06);
+    }
+    
+    
+    .btn-interactive:active {
+      transform: translateY(0px) scale(0.98);
+    }
+    
+
+    .btn-pink-interactive {
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    
+    .btn-pink-interactive:hover {
+      background-color: #b8115d;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px -4px rgba(217, 22, 112, 0.4);
+    }
+    
+    
+    .btn-pink-interactive:active {
+      transform: translateY(0px) scale(0.98);
+    }
+
+</style>
+</head>
+
+<body class="min-h-screen flex flex-col md:flex-row bg-[#fbfcfe] text-[#0f172a] antialiased selection:bg-[#d91670]/15 selection:text-[#d91670]">
+
+
+
+
+  <!-- ================= LEFT SIDEBAR NAVIGATION ================= -->
+  <aside class="w-full md:w-64 bg-white border-b md:border-b-0 md:border-r border-gray-200 flex-shrink-0 flex flex-col justify-between md:min-h-screen sticky top-0 z-30">
+    <div>
+      <!-- Top Brand Header with Logo Image on top of Brandname -->
+      <div class="pt-7 pb-6 px-6 border-b border-gray-100 flex flex-col items-center text-center">
+        <a href="#resumen" onclick="switchTab('resumen'); return false;" class="group flex flex-col items-center focus:outline-none">
+          <!-- Logo Image container with automatic fallback to crisp SVG if external URL is unavailable -->
+          <div class="w-16 h-16 mb-2.5 rounded-2xl bg-gradient-to-b from-white to-pink-50/40 border border-gray-100 shadow-sm flex items-center justify-center p-2 transition-transform duration-300 group-hover:scale-105 group-hover:shadow-md">
+            <img
+              src="https://ik.imagekit.io/bebell/Easy%20Listings/Branding/EasyListings.webp"
+ alt="Easy Listings Logo"
+              class="w-full h-full object-contain"
+              onerror="this.style.display='none'; document.getElementById('fallback-logo-svg').classList.remove('hidden');"
+            />
+            <!-- Crisp Vector Real Estate Logo Fallback -->
+            <svg id="fallback-logo-svg" class="hidden w-11 h-11" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="6" y="6" width="52" height="52" rx="14" fill="#0f172a"/>
+              <path d="M18 33L32 20L46 33" stroke="#d91670" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M23 30V45H41V30" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="29" y="35" width="6" height="10" rx="1" fill="#d91670"/>
+            </svg>
+          </div>
+          <!-- Brand Name -->
+          <div class="text-[22px] font-extrabold tracking-tight leading-none">
+            <span class="text-[#0f172a]">Easy</span><span class="text-[#d91670]">Listings</span>
+         </div>    
+              </a>
+              
+            <div class="text-[12px] color-[#e0e0e0] mt-1 font-bold tracking-tight leading-none">[SIMULADOR]</div>
+         
+      
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="p-3.5 space-y-1 overflow-x-auto md:overflow-x-visible flex md:flex-col gap-1 md:gap-0.5" aria-label="Menú principal">
+        <button onclick="switchTab('resumen')" id="nav-resumen" class="nav-item w-full text-left px-4 py-2.5 rounded-lg text-[14px] text-slate-700 flex items-center gap-3 whitespace-nowrap">
+        
+        
+         <!-- Old SVG replaced with: -->
+<i data-lucide="home" class="w-4 h-4 text-[#8e9dbb] shrink-0"></i>
+
+
+          <span>Resumen</span>
+        </button>
+
+        <button onclick="switchTab('propiedades')" id="nav-propiedades" class="nav-item w-full text-left px-4 py-2.5 rounded-lg text-[14px] text-slate-700 flex items-center gap-3 whitespace-nowrap">
+        
+        
+         <!-- Old SVG replaced with: -->
+<i data-lucide="building" class="w-4 h-4 text-[#8e9dbb] shrink-0"></i>
+
+
+          <span>Propiedades</span>
+        </button>
+
+
+
+
+        <button onclick="switchTab('importar')" id="nav-importar" class="nav-item w-full text-left px-4 py-2.5 rounded-lg text-[14px] text-slate-700 flex items-center gap-3 whitespace-nowrap">
+        
+        
+         <!-- Old SVG replaced with: -->
+<i data-lucide="upload" class="w-4 h-4 text-[#8e9dbb] shrink-0"></i>
+
+
+          <span>Importar CSV</span>
+        </button>
+
+
+
+
+
+        <button onclick="switchTab('contactos')" id="nav-contactos" class="nav-item w-full text-left px-4 py-2.5 rounded-lg text-[14px] text-slate-700 flex items-center gap-3 whitespace-nowrap">
+        
+       <!-- Old SVG replaced with: -->
+<i data-lucide="user" class="w-4 h-4 text-[#8e9dbb] shrink-0"></i>
+
+          <span>Contactos</span>
+        </button>
+
+
+
+
+
+     <button onclick="switchTab('pipeline')" id="nav-pipeline" class="nav-item w-full text-left px-4 py-2.5 rounded-lg text-[14px] text-slate-700 flex items-center gap-3 whitespace-nowrap">
+     
+     
+            <!-- Old SVG replaced with: -->
+<i data-lucide="kanban-square" class="w-4 h-4 text-[#8e9dbb] shrink-0"></i>
+
+
+          <span>Pipeline</span>
+        </button>
+
+
+
+
+
+
+     <button onclick="switchTab('calendario')" id="nav-calendario" class="nav-item w-full text-left px-4 py-2.5 rounded-lg text-[14px] text-slate-700 flex items-center gap-3 whitespace-nowrap">
+     
+          <!-- Old SVG replaced with: -->
+<i data-lucide="calendar-range" class="w-4 h-4 text-[#8e9dbb] shrink-0"></i>
+  <span>Calendario</span>
+        </button>
+
+
+
+
+
+
+
+     <button onclick="switchTab('agenda')" id="nav-agenda" class="nav-item w-full text-left px-4 py-2.5 rounded-lg text-[14px] text-slate-700 flex items-center gap-3 whitespace-nowrap">
+     
+          <!-- Old SVG replaced with: -->
+<i data-lucide="calendar-days" class="w-4 h-4 text-[#8e9dbb] shrink-0"></i>
+
+          <span>Agenda de visita</span>
+        </button>
+
+
+
+
+
+     <button onclick="switchTab('creacion')" id="nav-creacion" class="nav-item w-full text-left px-4 py-2.5 rounded-lg text-[14px] text-slate-700 flex items-center gap-3 whitespace-nowrap">
+    
+       <!-- Old SVG replaced with: -->
+<i data-lucide="sparkles" class="w-4 h-4 text-[#8e9dbb] shrink-0"></i>
+
+          <span>Creación de contenido</span>
+        </button>
+        
+        
+
+
+
+
+
+ <button onclick="switchTab('blog')" id="nav-blog" class="nav-item w-full text-left px-4 py-2.5 rounded-lg text-[14px] text-slate-700 flex items-center gap-3 whitespace-nowrap">
+    
+       <!-- Old SVG replaced with: -->
+<i data-lucide="newspaper" class="w-4 h-4 text-[#8e9dbb] shrink-0"></i>
+
+          <span>Blog y artículos</span>
+        </button>
+        
+
+
+
+
+
+        <button onclick="switchTab('correos')" id="nav-correos" class="nav-item w-full text-left px-4 py-2.5 rounded-lg text-[14px] text-slate-700 flex items-center gap-3 whitespace-nowrap">
+        
+             <!-- Old SVG replaced with: -->
+<i data-lucide="mail" class="w-4 h-4 text-[#8e9dbb] shrink-0"></i>
+
+          <span>Correos</span>
+        </button>
+
+
+
+
+<button onclick="switchTab('mensajes')" id="nav-mensajes" class="nav-item w-full text-left px-4 py-2.5 rounded-lg text-[14px] text-slate-700 flex items-center gap-3 whitespace-nowrap">
+        <!-- Old SVG replaced with: -->
+<i data-lucide="message-square" class="w-4 h-4 text-[#8e9dbb] shrink-0"></i>
+
+          Mensajes
+        </button>
+
+
+
+
+
+
+
+
+     <button onclick="switchTab('formulario')" id="nav-formulario" class="nav-item w-full text-left px-4 py-2.5 rounded-lg text-[14px] text-slate-700 flex items-center gap-3 whitespace-nowrap">
+     
+           <!-- Old SVG replaced with: -->
+<i data-lucide="file-check-2" class="w-4 h-4 text-[#8e9dbb] shrink-0"></i>
+
+          <span>Formularios KYC</span>
+        </button>
+
+
+
+
+
+
+        <button onclick="switchTab('equipo')" id="nav-equipo" class="nav-item w-full text-left px-4 py-2.5 rounded-lg text-[14px] text-slate-700 flex items-center gap-3 whitespace-nowrap">
+        
+            <!-- Old SVG replaced with: -->
+<i data-lucide="users" class="w-4 h-4 text-[#8e9dbb] shrink-0"></i>
+
+          <span>Equipo</span>
+        </button>
+        
+        
+        
+        
+        
+        <button onclick="switchTab('comisiones')" id="nav-comisiones" class="nav-item w-full text-left px-4 py-2.5 rounded-lg text-[14px] text-slate-700 flex items-center gap-3 whitespace-nowrap">
+        
+       <!-- Old SVG replaced with: -->
+<i data-lucide="percent" class="w-4 h-4 text-[#8e9dbb] shrink-0"></i>
+          <span>Comisiones
+          
+          </span>
+        </button>
+        
+
+
+
+
+
+
+
+
+     <button onclick="switchTab('programa')" id="nav-programa" class="nav-item w-full text-left px-4 py-2.5 rounded-lg text-[14px] text-slate-700 flex items-center gap-3 whitespace-nowrap">
+     
+            <!-- Old SVG replaced with: -->
+<i data-lucide="hand-coins" class="w-4 h-4 text-[#8e9dbb] shrink-0"></i>
+
+          <span>Programa de afiliados</span>
+        </button>
+
+
+
+
+        <button onclick="switchTab('configuraciones')" id="nav-configuraciones" class="nav-item w-full text-left px-4 py-2.5 rounded-lg text-[14px] text-slate-700 flex items-center gap-3 whitespace-nowrap">
+        
+          <!-- Old SVG replaced with: -->
+<i data-lucide="settings" class="w-4 h-4 text-[#8e9dbb] shrink-0"></i>
+
+          <span>Configuraciones</span>
+        </button>
+        
+        
+        
+        
+        
+        
+             <button onclick="switchTab('personalizacion')" id="nav-personalizacion" class="nav-item w-full text-left px-4 py-2.5 rounded-lg text-[14px] text-slate-700 flex items-center gap-3 whitespace-nowrap">
+             
+           <!-- Old SVG replaced with: -->
+<i data-lucide="palette" class="w-4 h-4 text-[#8e9dbb] shrink-0"></i>
+
+          <span>Personalización</span>
+        </button>
+        
+        
+
+
+
+
+     <button onclick="switchTab('seo')" id="nav-seo" class="nav-item w-full text-left px-4 py-2.5 rounded-lg text-[14px] text-slate-700 flex items-center gap-3 whitespace-nowrap">
+     
+            <!-- Old SVG replaced with: -->
+<i data-lucide="search" class="w-4 h-4 text-[#8e9dbb] shrink-0"></i>
+
+          <span>SEO y seguimiento</span>
+        </button>
+        
+        
+        
+        
+  
+  
+  
+  
+  
+       <button onclick="switchTab('redes')" id="nav-redes" class="nav-item w-full text-left px-4 py-2.5 rounded-lg text-[14px] text-slate-700 flex items-center gap-3 whitespace-nowrap">
+       
+            <!-- Old SVG replaced with: -->
+<i data-lucide="share-2" class="w-4 h-4 text-[#8e9dbb] shrink-0"></i>
+
+          <span>Redes Sociales</span>
+        </button>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+       <button onclick="switchTab('webhooks')" id="nav-webhooks" class="nav-item w-full text-left px-4 py-2.5 rounded-lg text-[14px] text-slate-700 flex items-center gap-3 whitespace-nowrap">
+       
+             <!-- Old SVG replaced with: -->
+<i data-lucide="webhook" class="w-4 h-4 text-[#8e9dbb] shrink-0"></i>
+
+
+          <span>Webhooks y API</span>
+        </button>
+  
+  
+  
+  
+  
+  
+       <button onclick="switchTab('widget')" id="nav-widget" class="nav-item w-full text-left px-4 py-2.5 rounded-lg text-[14px] text-slate-700 flex items-center gap-3 whitespace-nowrap">
+       
+            <!-- Old SVG replaced with: -->
+<i data-lucide="code" class="w-4 h-4 text-[#8e9dbb] shrink-0"></i>
+
+
+          <span>Insertar en tu web</span>
+        </button>
+        
+        
+        
+        
+        
+        
+  
+        <button onclick="switchTab('dominio')" id="nav-dominio" class="nav-item w-full text-left px-4 py-2.5 rounded-lg text-[14px] text-slate-700 flex items-center gap-3 whitespace-nowrap">
+        
+            <!-- Old SVG replaced with: -->
+<i data-lucide="globe" class="w-4 h-4 text-[#8e9dbb] shrink-0"></i>
+
+          <span>Dominio y correo</span>
+        </button>
+
+
+
+
+
+
+     <button onclick="switchTab('tienda')" id="nav-tienda" class="nav-item active w-full text-left px-4 py-2.5 rounded-lg text-[14px] text-slate-700 flex items-center gap-3 whitespace-nowrap">
+     
+             <!-- Old SVG replaced with: -->
+<i data-lucide="shopping-bag" class="w-4 h-4 text-[#8e9dbb] shrink-0"></i>
+
+          <span>Tienda</span>
+        </button>
+
+
+
+
+
+        <button onclick="switchTab('facturacion')" id="nav-facturacion" class="nav-item w-full text-left px-4 py-2.5 rounded-lg text-[14px] text-slate-700 flex items-center gap-3 whitespace-nowrap">
+             <!-- Old SVG replaced with: -->
+<i data-lucide="credit-card" class="w-4 h-4 text-[#8e9dbb] shrink-0"></i>
+          <span>Facturación</span>
+        </button>
+        
+        
+        
+        
+        <!-- Wrapper for the dropdown -->
+<div class="w-full max-w-sm font-sans">
+  
+  <!-- Parent Button (Toggle) -->
+  <!-- Added 'group' to handle the arrow rotation on hover/focus if needed -->
+  <button 
+    type="button" 
+    onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.chevron-icon').classList.toggle('rotate-180')"
+    id="nav-contactos" 
+    class="nav-item w-full text-left px-4 py-2.5 rounded-lg text-[14px] font-semibold text-slate-900 flex items-center justify-between whitespace-nowrap hover:bg-slate-50 transition-colors"
+  >
+    <div class="flex items-center gap-3">
+      <!-- Red Help Icon -->
+      
+         <!-- Old SVG replaced with: -->
+<i data-lucide="help-circle" class="w-4 h-4 text-[#8e9dbb] shrink-0"></i>
+
+      <span>Centro de ayuda</span>
+    </div>
+    
+    <!-- Chevron Arrow -->
+    <svg class="chevron-icon w-4 h-4 text-slate-500 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+  <!-- Submenu (Initially visible to match screenshot, remove 'hidden' to keep open) -->
+  <div class="mt-2 pl-6 pr-2 relative">
+    <!-- Vertical Line -->
+    <div class="absolute left-[24px] top-0 bottom-2 w-[1px] bg-slate-200"></div>
+
+    <!-- Submenu Items -->
+    <ul class="space-y-1">
+      
+      <!-- Active Item: Base de conocimiento -->
+      <li>
+        <button onclick="switchTab('base')" id="nav-base" class="nav-item w-full text-left px-4 py-2.5 rounded-lg text-[14px] text-slate-700 flex items-center gap-3 whitespace-nowrap">
+        <!-- Old SVG replaced with: -->
+<i data-lucide="book" class="w-4 h-4 text-[#8e9dbb] shrink-0"></i>
+          Base de conocimiento
+        </button>
+      </li>
+
+      <!-- Inactive Item: Soporte online -->
+      <li>
+        <button onclick="switchTab('soporte')" id="nav-soporte" class="nav-item w-full text-left px-4 py-2.5 rounded-lg text-[14px] text-slate-700 flex items-center gap-3 whitespace-nowrap">
+        <!-- Old SVG replaced with: -->
+<i data-lucide="headset" class="w-4 h-4 text-[#8e9dbb] shrink-0"></i>
+          Soporte online
+        </button>
+      </li>
+
+    </ul>
+  </div>
+
+</div>     
+     
+      </nav>
+    </div>
+
+
+
+    <!-- Bottom Sidebar Account Pill -->
+    <div class="hidden md:block p-4 border-t border-gray-100">
+      <div class="px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center justify-between">
+        <div class="truncate">
+          <p class="text-xs font-bold text-slate-800 truncate">Tu Marca Aquí</p>
+          <p class="text-[11px] text-slate-500 truncate">Individual · Activa</p>
+        </div>
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0" title="Cuenta activa"></span>
+      </div>
+    </div>
+  </aside>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+    <!-- Main Page Container -->
+    <main class="flex-1 px-6 sm:px-10 py-8 max-w-[1200px] w-full mx-auto pb-24">
+<!-- =========================================================
+     TAB 24: TIENDA
+     ========================================================= -->
+<section id="tab-tienda" class="tab-pane  space-y-6 bg-[#f8fafc] p-6 min-h-screen">
+  
+  <!-- CENTERED WRAPPER -->
+  <div class="max-w-[1100px] mx-auto w-full">
+    
+    <!-- Header Section -->
+    <div class="mb-8 text-center md:text-left">
+      <h1 class="text-[28px] font-bold text-[#0f172a] tracking-tight">Tienda de Add-ons</h1>
+      <p class="text-[15px] text-slate-600 mt-2 max-w-2xl leading-relaxed">
+        Potencia tu cuenta con herramientas adicionales. Mejora tu presencia online, automatiza tareas y cierra más ventas.
+      </p>
+    </div>
+
+    <!-- Gallery Grid (3 Columns) -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      
+      <!-- Card 1 -->
+      <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col group">
+        <!-- Image Area -->
+        <div class="relative h-[200px] overflow-hidden bg-slate-100">
+          <img src="https://ik.imagekit.io/bebell/Easy%20Listings/shop-products/link-in-bio.webp?updatedAt=1795664346817" alt="SEO Pro" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <!-- Badge Top Right -->
+          <div class="absolute top-3 right-3 bg-[#df1783] text-white text-[10px] font-bold px-2.5 py-1 rounded-md shadow-sm uppercase tracking-wide">
+            Popular
+          </div>
+        </div>
+        
+        <!-- Content Area -->
+        <div class="p-5 flex flex-col flex-1">
+          <!-- Tags -->
+          <div class="flex flex-wrap gap-2 mb-3">
+            <span class="text-[10px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded">SEO</span>
+            <span class="text-[10px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded">Marketing</span>
+          </div>
+          
+          <h3 class="text-[18px] font-bold text-slate-900 leading-tight mb-2">Link-in-bio Profesional</h3>
+          <p class="text-[13px] text-slate-500 leading-relaxed mb-4 flex-1">
+            Optimiza tu sitio automáticamente para los motores de búsqueda. Mejora tu ranking local y atrae más tráfico orgánico.
+          </p>
+          
+          <!-- Price & CTA -->
+          <div class="mt-auto pt-4 border-t border-slate-100 flex items-center justify-between">
+            <div>
+              <p class="text-[11px] text-slate-400 font-medium">Pago único</p>
+              <p class="text-[20px] font-extrabold text-slate-900">$29<span class="text-[12px] text-slate-500 font-normal"></span></p>
+            </div>
+            <button type="button" class="bg-[#df1783] hover:bg-[#b8126a] text-white text-[13px] font-bold px-4 py-2 rounded-lg shadow-sm transition-colors flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+              Agregar
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      
+      
+
+      <!-- Card 2 -->
+      <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col group">
+        <div class="relative h-[200px] overflow-hidden bg-slate-100">
+          <img src="https://ik.imagekit.io/bebell/Easy%20Listings/shop-products/nfc-contact-card.webp?updatedAt=1795664346779" alt="Premium Support" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <!-- Badge Top Right -->
+          <div class="absolute top-3 right-3 bg-slate-800 text-white text-[10px] font-bold px-2.5 py-1 rounded-md shadow-sm uppercase tracking-wide">
+            Nuevo
+          </div>
+        </div>
+        
+        <div class="p-5 flex flex-col flex-1">
+          <div class="flex flex-wrap gap-2 mb-3">
+            <span class="text-[10px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded">Soporte</span>
+            <span class="text-[10px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded">Prioritario</span>
+          </div>
+          
+          <h3 class="text-[18px] font-bold text-slate-900 leading-tight mb-2">Tarjeta de contacto NFC</h3>
+          <p class="text-[13px] text-slate-500 leading-relaxed mb-4 flex-1">
+            Atención prioritaria 24/7 vía WhatsApp. Resolución de problemas en menos de 2 horas garantizada.
+          </p>
+          
+          <div class="mt-auto pt-4 border-t border-slate-100 flex items-center justify-between">
+            <div>
+              <p class="text-[11px] text-slate-400 font-medium">Pago único</p>
+              <p class="text-[20px] font-extrabold text-slate-900">$48<span class="text-[12px] text-slate-500 font-normal">/unidad</span></p>
+            </div>
+            <button type="button" class="bg-[#df1783] hover:bg-[#b8126a] text-white text-[13px] font-bold px-4 py-2 rounded-lg shadow-sm transition-colors flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+              Comprar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      
+      
+      
+
+      <!-- Card 3 -->
+      <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col group">
+        <div class="relative h-[200px] overflow-hidden bg-slate-100">
+          <img src="https://ik.imagekit.io/bebell/Easy%20Listings/shop-products/email-signature.webp?updatedAt=1795664346734" alt="Advanced Analytics" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <!-- Badge Top Right -->
+          <div class="absolute top-3 right-3 bg-[#df1783] text-white text-[10px] font-bold px-2.5 py-1 rounded-md shadow-sm uppercase tracking-wide">
+            Popular
+          </div>
+        </div>
+        
+        <div class="p-5 flex flex-col flex-1">
+          <div class="flex flex-wrap gap-2 mb-3">
+            <span class="text-[10px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded">Analíticas</span>
+            <span class="text-[10px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded">Datos</span>
+          </div>
+          
+          <h3 class="text-[18px] font-bold text-slate-900 leading-tight mb-2">Firma Profesional de correo</h3>
+          <p class="text-[13px] text-slate-500 leading-relaxed mb-4 flex-1">
+            Obtén informes detallados sobre el rendimiento de tus propiedades, fuentes de tráfico y comportamiento de usuarios.
+          </p>
+          
+          <div class="mt-auto pt-4 border-t border-slate-100 flex items-center justify-between">
+            <div>
+              <p class="text-[11px] text-slate-400 font-medium">Suscripción</p>
+              <p class="text-[20px] font-extrabold text-slate-900">$19<span class="text-[12px] text-slate-500 font-normal">/mes</span></p>
+            </div>
+            <button type="button" class="bg-[#df1783] hover:bg-[#b8126a] text-white text-[13px] font-bold px-4 py-2 rounded-lg shadow-sm transition-colors flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+              Agregar
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      
+      
+      
+
+      <!-- Card 4 -->
+      
+      <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col group">
+        <div class="relative h-[200px] overflow-hidden bg-slate-100">
+          <img src="https://ik.imagekit.io/bebell/Easy%20Listings/shop-products/cover-helpdesk.webp?updatedAt=1795749556361" alt="Lead Capture" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <!-- Badge Top Right -->
+          <div class="absolute top-3 right-3 bg-amber-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-md shadow-sm uppercase tracking-wide">
+            Pro
+          </div>
+        </div>
+        
+        <div class="p-5 flex flex-col flex-1">
+          <div class="flex flex-wrap gap-2 mb-3">
+            <span class="text-[10px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded">CRM</span>
+            <span class="text-[10px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded">Leads</span>
+            <span class="text-[10px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded">Integración</span>
+          </div>
+          
+          <h3 class="text-[18px] font-bold text-slate-900 leading-tight mb-2">Captura de Leads</h3>
+          <p class="text-[13px] text-slate-500 leading-relaxed mb-4 flex-1">
+            Conecta formularios personalizados y envía automáticamente los datos a tu CRM o correo electrónico.
+          </p>
+          
+          <div class="mt-auto pt-4 border-t border-slate-100 flex items-center justify-between">
+            <div>
+              <p class="text-[11px] text-slate-400 font-medium">Add-on</p>
+              <p class="text-[20px] font-extrabold text-slate-900">$15<span class="text-[12px] text-slate-500 font-normal">/mes</span></p>
+            </div>
+            <button type="button" class="bg-[#df1783] hover:bg-[#b8126a] text-white text-[13px] font-bold px-4 py-2 rounded-lg shadow-sm transition-colors flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+              Agregar
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      
+      
+      
+      <!-- Card 5 -->      
+      <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col group">
+        <div class="relative h-[200px] overflow-hidden bg-slate-100">
+          <img src="https://ik.imagekit.io/bebell/Easy%20Listings/shop-products/bundle2.webp" alt="Software Bundle" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <!-- Badge Top Right -->
+          <div class="absolute top-3 right-3 bg-[#df1783] text-white text-[10px] font-bold px-2.5 py-1 rounded-md shadow-sm uppercase tracking-wide">
+            Oferta
+          </div>
+        </div>
+        
+        <div class="p-5 flex flex-col flex-1">
+          <div class="flex flex-wrap gap-2 mb-3">
+            <span class="text-[10px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded">Email Marketing</span>
+            <span class="text-[10px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded">Reservas Online</span>
+             <span class="text-[10px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded">Firmas Digitales</span>
+          </div>
+          
+          <h3 class="text-[18px] font-bold text-slate-900 leading-tight mb-2">Software Bundle</h3>
+          <p class="text-[13px] text-slate-500 leading-relaxed mb-4 flex-1">
+           Sistema de Reservas, Sistema de Email Marketing para hacer campañas de envío de correos masivos. Sistema para la Firma Digital de Documentos Legales como contratos, acuerdos, entre otros.
+          </p>
+          
+          <div class="mt-auto pt-4 border-t border-slate-100 flex items-center justify-between">
+            <div>
+              <p class="text-[11px] text-slate-400 font-medium">Add-on</p>
+              <p class="text-[20px] font-extrabold text-slate-900">$15<span class="text-[12px] text-slate-500 font-normal">/mes</span></p>
+            </div>
+            <button type="button" class="bg-[#df1783] hover:bg-[#b8126a] text-white text-[13px] font-bold px-4 py-2 rounded-lg shadow-sm transition-colors flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+              Agregar
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      
+      
+
+      <!-- Card 6 -->
+      <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col group">
+        <div class="relative h-[200px] overflow-hidden bg-slate-100">
+          <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Social Media" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <!-- Badge Top Right -->
+          <div class="absolute top-3 right-3 bg-[#df1783] text-white text-[10px] font-bold px-2.5 py-1 rounded-md shadow-sm uppercase tracking-wide">
+            Oferta
+          </div>
+        </div>
+        
+        <div class="p-5 flex flex-col flex-1">
+          <div class="flex flex-wrap gap-2 mb-3">
+            <span class="text-[10px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded">Redes</span>
+            <span class="text-[10px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded">Automatización</span>
+          </div>
+          
+          <h3 class="text-[18px] font-bold text-slate-900 leading-tight mb-2">Auto-Publicación RRSS</h3>
+          <p class="text-[13px] text-slate-500 leading-relaxed mb-4 flex-1">
+            Programa y publica automáticamente tus nuevas propiedades en Instagram, Facebook y LinkedIn.
+          </p>
+          
+          <div class="mt-auto pt-4 border-t border-slate-100 flex items-center justify-between">
+            <div>
+              <p class="text-[11px] text-slate-400 font-medium">Suscripción</p>
+              <div class="flex items-baseline gap-2">
+                <p class="text-[20px] font-extrabold text-slate-900">$25<span class="text-[12px] text-slate-500 font-normal">/mes</span></p>
+                <p class="text-[12px] text-slate-400 line-through">$35</p>
+              </div>
+            </div>
+            <button type="button" class="bg-[#df1783] hover:bg-[#b8126a] text-white text-[13px] font-bold px-4 py-2 rounded-lg shadow-sm transition-colors flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+              Agregar
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      
+      
+      
+
+      <!-- Card 7 -->
+      <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col group">
+        <div class="relative h-[200px] overflow-hidden bg-slate-100">
+          <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Virtual Staging" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <!-- Badge Top Right -->
+          <div class="absolute top-3 right-3 bg-slate-800 text-white text-[10px] font-bold px-2.5 py-1 rounded-md shadow-sm uppercase tracking-wide">
+            Nuevo
+          </div>
+        </div>
+        
+        <div class="p-5 flex flex-col flex-1">
+          <div class="flex flex-wrap gap-2 mb-3">
+            <span class="text-[10px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded">Fotografía</span>
+            <span class="text-[10px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded">IA</span>
+          </div>
+          
+          <h3 class="text-[18px] font-bold text-slate-900 leading-tight mb-2">Amueblado Virtual IA</h3>
+          <p class="text-[13px] text-slate-500 leading-relaxed mb-4 flex-1">
+            Transforma fotos de espacios vacíos en imágenes amuebladas realistas con un solo clic. Vende más rápido.
+          </p>
+          
+          <div class="mt-auto pt-4 border-t border-slate-100 flex items-center justify-between">
+            <div>
+              <p class="text-[11px] text-slate-400 font-medium">Créditos</p>
+              <p class="text-[20px] font-extrabold text-slate-900">$29<span class="text-[12px] text-slate-500 font-normal">/10 fotos</span></p>
+            </div>
+            <button type="button" class="bg-[#df1783] hover:bg-[#b8126a] text-white text-[13px] font-bold px-4 py-2 rounded-lg shadow-sm transition-colors flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+              Agregar
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      
+      
+      
+      
+    </div>
+  </div>
+</section>
+
+
+
+</div>
+  <!-- ================= TAB SWITCHING LOGIC ================= -->
+  <script>
+  lucide.createIcons();
+  
+  
+ //-- Script to close dropdown when clicking outside ---
+
+  document.addEventListener('click', function(event) {
+    const wrapper = document.getElementById('language-dropdown-wrapper');
+    const menu = document.getElementById('language-menu');
+    if (wrapper && !wrapper.contains(event.target)) {
+      menu.classList.add('hidden');
+    }
+  });
+
+  
+  
+  
+  
+  
+    // --- Copy to Clipboard Utility ---
+    function copyToClipboard(elementId, btnElement) {
+      const el = document.getElementById(elementId);
+      if(el) {
+        const text = el.textContent.trim();
+        const tempInput = document.createElement("input");
+        tempInput.value = text;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+        
+        // Temporarily change copy icon to success checkmark
+        if(btnElement) {
+          const originalHTML = btnElement.innerHTML;
+          btnElement.innerHTML = `<svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>`;
+          setTimeout(() => { btnElement.innerHTML = originalHTML; }, 2000);
+        }
+      }
+    }
+
+    // --- Chart.js & Heatmap Initialization ---
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Heatmap Generation
+      const heatmapContainer = document.getElementById('activity-heatmap');
+      if (heatmapContainer) {
+        const cols = 45; // Approx Weeks
+        const rows = 7;  // Days
+        let heatmapHTML = '<div class="flex gap-1">';
+        const colors = ['bg-gray-100', 'bg-[#fdf2f7]', 'bg-[#f48fb1]', 'bg-[#d91670]', 'bg-[#900e4a]'];
+        
+        for (let c = 0; c < cols; c++) {
+          heatmapHTML += '<div class="flex flex-col gap-1">';
+          for (let r = 0; r < rows; r++) {
+            const rand = Math.random();
+            let colorIdx = 0;
+            // Weighted randomization toward lower activity for a realistic heatmap
+            if(rand > 0.92) colorIdx = 4;
+            else if(rand > 0.8) colorIdx = 3;
+            else if(rand > 0.6) colorIdx = 2;
+            else if(rand > 0.4) colorIdx = 1;
+            
+            heatmapHTML += `<div class="w-3.5 h-3.5 rounded-sm ${colors[colorIdx]} transition-transform hover:scale-125 cursor-pointer" title="Interacciones: ${Math.floor(rand * 50)}"></div>`;
+          }
+          heatmapHTML += '</div>';
+        }
+        heatmapHTML += '</div>';
+        heatmapContainer.innerHTML = heatmapHTML;
+      }
+
+      // 2. Line & Bar Chart Combo (Visitantes)
+      const ctxVisits = document.getElementById('visitorsChart');
+      if (ctxVisits) {
+        new Chart(ctxVisits, {
+          type: 'line',
+          data: {
+            labels: ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'],
+            datasets: [
+              {
+                type: 'line',
+                label: 'Vistas de propiedades',
+                data: [12, 19, 15, 25, 22, 30, 28],
+                borderColor: '#d91670',
+                backgroundColor: '#d91670',
+                borderWidth: 2,
+                tension: 0.4,
+                fill: false
+              },
+              {
+                type: 'bar',
+                label: 'Visitas al sitio',
+                data: [15, 25, 20, 35, 30, 45, 40],
+                backgroundColor: '#e5e7eb',
+                borderRadius: 4
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { family: 'Inter', size: 11 } } } },
+            scales: {
+              y: { beginAtZero: true, grid: { borderDash: [4, 4], color: '#f3f4f6' } },
+              x: { grid: { display: false } }
+            }
+          }
+        });
+      }
+
+      // 3. Donut Chart (Fuentes de Tráfico)
+      const ctxSources = document.getElementById('sourcesChart');
+      if (ctxSources) {
+        new Chart(ctxSources, {
+          type: 'doughnut',
+          data: {
+            labels: ['Directo', 'Redes Sociales', 'Referidos'],
+            datasets: [{
+              data: [45, 35, 20],
+              backgroundColor: ['#d91670', '#f48fb1', '#0f172a'],
+              borderWidth: 0,
+              hoverOffset: 4
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '70%',
+            plugins: { legend: { display: false } }
+          }
+        });
+      }
+    });
+
+    const TABS = {
+      resumen: 'Resumen',
+      propiedades: 'Propiedades',
+      importar: 'Importar CSV',
+      contactos: 'Contactos',
+      pipeline: 'Pipeline',
+      calendario: 'Calendario',
+      agenda: 'Agenda de visitas',
+      creacion: 'Creación de contenido',
+      blog: 'Blog y artículos',
+      correos: 'Correos',
+      mensajes: 'Mensajes',
+      formulario: 'Formularios KYC',
+      equipo: 'Equipo',
+      comisiones: 'Comisiones',
+      programa: 'Programa de afiliados',
+      configuraciones: 'Configuraciones',
+      personalizacion: 'Personalización',
+      seo: 'SEO y seguimiento',
+      redes: 'Redes Sociales',
+      webhooks: 'Webhooks y API',
+      widget: 'Insertar en tu web',
+      dominio: 'Dominio y correo',
+      tienda: 'Tienda',
+      facturacion: 'Facturación',
+      base: 'Base de conocimiento',
+      soporte: 'Soporte online',
+    };
+
+    function switchTab(tabKey) {
+      if (!TABS[tabKey]) return;
+
+      // Hide all tab panes & remove active state from sidebar buttons
+      Object.keys(TABS).forEach((key) => {
+        const pane = document.getElementById(`tab-${key}`);
+        const navBtn = document.getElementById(`nav-${key}`);
+        if (pane) pane.classList.add('hidden');
+        if (navBtn) navBtn.classList.remove('active');
+      });
+
+      // Show selected tab pane & activate sidebar button
+      const activePane = document.getElementById(`tab-${tabKey}`);
+      const activeNavBtn = document.getElementById(`nav-${tabKey}`);
+      if (activePane) activePane.classList.remove('hidden');
+      if (activeNavBtn) activeNavBtn.classList.add('active');
+
+      // Update top breadcrumb
+      const breadcrumb = document.getElementById('breadcrumb-current');
+      if (breadcrumb) breadcrumb.textContent = TABS[tabKey];
+
+      // Scroll smoothly to top of content
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- NEW: Copy URL Function ---
+    function copyUrl() {
+      const url = document.getElementById('site-url').innerText;
+      const btn = document.getElementById('btn-copy-url');
+      const originalHtml = btn.innerHTML;
+      
+      navigator.clipboard.writeText(url).then(() => {
+        // Visual Success Checkmark
+        btn.innerHTML = '<svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>';
+        setTimeout(() => { btn.innerHTML = originalHtml; }, 2000);
+      }).catch(() => {
+        // Fallback for older browsers
+        const textArea = document.createElement("textarea");
+        textArea.value = url;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand("copy");
+        document.body.removeChild(textArea);
+        btn.innerHTML = '<svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>';
+        setTimeout(() => { btn.innerHTML = originalHtml; }, 2000);
+      });
+    }
+
+    // --- NEW: Render Charts and Heatmap ---
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. GitHub-Style Heatmap Generation
+      const heatmapContainer = document.getElementById('heatmap-container');
+      if(heatmapContainer) {
+        const weeks = 26; // Half a year
+        const daysPerWeek = 7;
+        let html = '';
+        for(let w = 0; w < weeks; w++) {
+          html += '<div class="flex flex-col gap-[3px]">';
+          for(let d = 0; d < daysPerWeek; d++) {
+            const rand = Math.random();
+            let colorClass = 'bg-slate-100'; // Default intensity (0)
+            if (rand > 0.94) colorClass = 'bg-[#9d1052]'; // High intensity
+            else if (rand > 0.82) colorClass = 'bg-[#d91670] opacity-80'; // Medium-high
+            else if (rand > 0.60) colorClass = 'bg-pink-200'; // Low intensity
+            
+            html += `<div class="w-[11px] h-[11px] sm:w-3 sm:h-3 rounded-[2px] ${colorClass} hover:ring-1 ring-slate-400 transition-all cursor-pointer" title="Nivel de actividad"></div>`;
+          }
+          html += '</div>';
+        }
+        heatmapContainer.innerHTML = html;
+      }
+
+      // Default Chart.js Settings matching our Tailwind Theme
+      Chart.defaults.font.family = "'Inter', sans-serif";
+      Chart.defaults.color = '#64748b';
+      Chart.defaults.scale.grid.color = '#f1f5f9';
+
+      // 2. Line Chart (Visitors over time)
+      const ctxLine = document.getElementById('chart-line');
+      if(ctxLine) {
+        new Chart(ctxLine, {
+          type: 'line',
+          data: {
+            labels: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago'],
+            datasets: [{
+              label: 'Visitantes',
+              data: [150, 230, 200, 320, 280, 450, 400, 520],
+              borderColor: '#d91670',
+              backgroundColor: 'rgba(217, 22, 112, 0.1)',
+              borderWidth: 2,
+              pointBackgroundColor: '#ffffff',
+              pointBorderColor: '#d91670',
+              pointBorderWidth: 2,
+              pointRadius: 4,
+              fill: true,
+              tension: 0.4 // Smooth curve
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              y: { beginAtZero: true, border: { display: false } },
+              x: { border: { display: false }, grid: { display: false } }
+            }
+          }
+        });
+      }
+
+      // 3. Donut Chart (Traffic Sources)
+      const ctxDonut = document.getElementById('chart-donut');
+      if(ctxDonut) {
+        new Chart(ctxDonut, {
+          type: 'doughnut',
+          data: {
+            labels: ['Directo', 'Orgánico', 'Social', 'Referidos'],
+            datasets: [{
+              data: [45, 25, 20, 10],
+              backgroundColor: ['#d91670', '#f48fb1', '#0f172a', '#94a3b8'],
+              borderWidth: 0,
+              hoverOffset: 4
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '70%', // Donut thickness
+            plugins: {
+              legend: { position: 'bottom', labels: { boxWidth: 10, usePointStyle: true, padding: 15 } }
+            }
+          }
+        });
+      }
+
+      // 4. Bar Chart (Views per property)
+      const ctxBar = document.getElementById('chart-bar');
+      if(ctxBar) {
+        new Chart(ctxBar, {
+          type: 'bar',
+          data: {
+            labels: ['Casa Arroyo Hondo', 'Apto Naco', 'Villa PC', 'Local Piantini'],
+            datasets: [{
+              label: 'Vistas',
+              data: [120, 85, 40, 25],
+              backgroundColor: '#0f172a',
+              borderRadius: 4,
+              barThickness: 24
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              y: { beginAtZero: true, border: { display: false } },
+              x: { border: { display: false }, grid: { display: false } }
+            }
+          }
+        });
+      }
+    });
+  </script>
+
+
+
+
+
+
+
+
+   <script>
+     // 5. BFilter functionality for properties page
+        function togglePropertyFilter() {
+          const panel = document.getElementById('propertyFilterPanel');
+          const chevron = document.getElementById('propertyFilterChevron');
+          const isHidden = panel.classList.contains('hidden');
+          panel.classList.toggle('hidden');
+          chevron.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+        }
+
+        function togglePropertySelectAll(checked) {
+          document.querySelectorAll('.property-checkbox').forEach(cb => {
+            cb.checked = checked;
+          });
+          updatePropertySelection();
+        }
+
+        function updatePropertySelection() {
+          const checkboxes = Array.from(document.querySelectorAll('.property-checkbox'));
+          const total = checkboxes.length;
+          const selected = checkboxes.filter(cb => cb.checked).length;
+
+          const selectAll = document.getElementById('propertySelectAll');
+          selectAll.checked = selected === total && total > 0;
+          selectAll.indeterminate = selected > 0 && selected < total;
+
+          document.getElementById('propertySelectedCount').textContent = `${selected} de ${total}`;
+
+          const label = document.getElementById('propertyFilterLabel');
+          const btn = document.getElementById('propertyFilterBtn');
+          if (selected > 0) {
+            label.textContent = `Filtrar (${selected})`;
+            btn.classList.add('border-[#d91670]', 'text-[#d91670]');
+            btn.classList.remove('border-gray-300', 'text-[#0f172a]');
+          } else {
+            label.textContent = 'Filtrar';
+            btn.classList.remove('border-[#d91670]', 'text-[#d91670]');
+            btn.classList.add('border-gray-300', 'text-[#0f172a]');
+          }
+        }
+
+        // Close the filter panel when clicking outside
+        document.addEventListener('click', function (e) {
+          const wrapper = document.getElementById('propertyFilterWrapper');
+          if (wrapper && !wrapper.contains(e.target)) {
+            const panel = document.getElementById('propertyFilterPanel');
+            const chevron = document.getElementById('propertyFilterChevron');
+            if (!panel.classList.contains('hidden')) {
+              panel.classList.add('hidden');
+              chevron.style.transform = 'rotate(0deg)';
+            }
+          }
+        });
+      </script>
+
+
+
+
+
+
+
+<!--- Contact form logic --->
+      <script>
+        // =========================================================
+        // CONTACT MODAL — state & helpers
+        // =========================================================
+        let contactTags = [];
+
+        function openContactModal() {
+          resetContactForm();
+          const overlay = document.getElementById('contactModalOverlay');
+          overlay.classList.remove('hidden');
+          document.body.style.overflow = 'hidden';
+          setTimeout(() => document.getElementById('contactFirstName').focus(), 50);
+        }
+
+        function closeContactModal() {
+          document.getElementById('contactModalOverlay').classList.add('hidden');
+          document.body.style.overflow = '';
+        }
+
+        // Close modal with ESC
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            const overlay = document.getElementById('contactModalOverlay');
+            if (overlay && !overlay.classList.contains('hidden')) closeContactModal();
+          }
+        });
+
+        function resetContactForm() {
+          document.getElementById('contactForm').reset();
+          contactTags = [];
+          renderContactTags();
+          document.getElementById('contactFormError').classList.add('hidden');
+          document.getElementById('contactAlertFrequencyWrapper').classList.add('hidden');
+          document.getElementById('contactTagInput').value = '';
+        }
+
+        // =========================================================
+        // TAGS
+        // =========================================================
+        function handleTagKeydown(event) {
+          if (event.key === 'Enter' || event.key === ',') {
+            event.preventDefault();
+            addContactTag();
+          }
+        }
+
+        function addContactTag(tagFromSuggestion) {
+          const input = document.getElementById('contactTagInput');
+          const raw = typeof tagFromSuggestion === 'string' ? tagFromSuggestion : input.value;
+          const tag = raw.trim().replace(/,+$/, '');
+
+          if (!tag) return;
+          if (contactTags.some(t => t.toLowerCase() === tag.toLowerCase())) {
+            input.value = '';
+            return;
+          }
+
+          contactTags.push(tag);
+          input.value = '';
+          renderContactTags();
+        }
+
+        function removeContactTag(tag) {
+          contactTags = contactTags.filter(t => t !== tag);
+          renderContactTags();
+        }
+
+        function renderContactTags() {
+          const container = document.getElementById('contactTagsContainer');
+          container.innerHTML = '';
+
+          if (contactTags.length === 0) {
+            container.innerHTML = '<span class="text-[11.5px] text-slate-400 italic">Sin etiquetas</span>';
+            return;
+          }
+
+          contactTags.forEach(tag => {
+            const chip = document.createElement('span');
+            chip.className = 'inline-flex items-center gap-1.5 bg-[#d91670]/10 text-[#d91670] text-[11.5px] font-semibold rounded-full pl-2.5 pr-1.5 py-1';
+
+            const label = document.createElement('span');
+            label.textContent = tag;
+
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'hover:bg-[#d91670]/20 rounded-full p-0.5 transition-colors';
+            btn.setAttribute('aria-label', 'Quitar etiqueta ' + tag);
+            btn.innerHTML = '<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>';
+            btn.onclick = () => removeContactTag(tag);
+
+            chip.appendChild(label);
+            chip.appendChild(btn);
+            container.appendChild(chip);
+          });
+        }
+
+        // =========================================================
+        // ALERT FREQUENCY TOGGLE
+        // =========================================================
+        document.getElementById('contactAlertsEnabled').addEventListener('change', function (e) {
+          document.getElementById('contactAlertFrequencyWrapper').classList.toggle('hidden', !e.target.checked);
+        });
+
+        // =========================================================
+        // SUBMIT
+        // =========================================================
+        function handleContactSubmit(event) {
+          event.preventDefault();
+
+          const form = document.getElementById('contactForm');
+          const errorEl = document.getElementById('contactFormError');
+          errorEl.classList.add('hidden');
+          errorEl.textContent = '';
+
+          if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+          }
+
+          const data = {
+            firstName: form.firstName.value.trim(),
+            lastName: form.lastName.value.trim(),
+            email: form.email.value.trim(),
+            phone: form.phone.value.trim(),
+            contactType: form.contactType.value,
+            source: form.source.value,
+            preferences: {
+              propertyType: form.propertyType.value || null,
+              operation: form.operation.value || null,
+              zone: form.zone.value.trim(),
+              budgetMin: form.budgetMin.value ? Number(form.budgetMin.value) : null,
+              budgetMax: form.budgetMax.value ? Number(form.budgetMax.value) : null,
+              bedrooms: form.bedrooms.value || null,
+              bathrooms: form.bathrooms.value || null,
+              parking: form.parking.value || null,
+            },
+            tags: [...contactTags],
+            alerts: {
+              enabled: form.alertsEnabled.checked,
+              frequency: form.alertsEnabled.checked ? form.alertFrequency.value : null,
+            },
+            consent: form.consent.checked,
+            notes: form.notes.value.trim(),
+            createdAt: new Date().toISOString(),
+          };
+
+          // --- DEMO: log to console and show a confirmation ---
+          console.log('Nuevo contacto:', data);
+
+          // Replace this console.log with your real API call, e.g.:
+          // fetch('/api/contacts', {
+          //   method: 'POST',
+          //   headers: { 'Content-Type': 'application/json' },
+          //   body: JSON.stringify(data),
+          // }).then(r => r.json()).then(...)
+
+          closeContactModal();
+          showContactToast(`${data.firstName} ${data.lastName}`.trim() + ' fue agregado como contacto.');
+        }
+
+        // =========================================================
+        // TOAST (lightweight feedback)
+        // =========================================================
+        function showContactToast(message) {
+          const toast = document.createElement('div');
+          toast.className = 'fixed bottom-6 right-6 z-[60] bg-[#0f172a] text-white text-[13px] font-medium px-4 py-3 rounded-lg shadow-lg flex items-center gap-2.5 transition-opacity duration-300';
+          toast.innerHTML = '<svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span></span>';
+          toast.querySelector('span').textContent = message;
+          document.body.appendChild(toast);
+
+          setTimeout(() => { toast.style.opacity = '0'; }, 3200);
+          setTimeout(() => toast.remove(), 3600);
+        }
+      </script>
+
+
+
+
+
+
+
+<!--- Email Templates Logic --->
+
+<script>
+        // =========================================================
+        // EMAIL TEMPLATES — state
+        // =========================================================
+        let emailTemplates = []; // { id, name, tags[], html, attachments[], updatedAt }
+        let editingTemplateId = null; // null = create new
+        let templateDraft = { html: '', attachments: [] };
+        let saveTags = [];
+        let imageUrlPromptValue = '';
+
+        // =========================================================
+        // RICH TEXT EDITOR (contenteditable + execCommand)
+        // =========================================================
+        function execEditorCommand(cmd, val) {
+          document.getElementById('templateEditorBody').focus();
+          document.execCommand(cmd, false, val || null);
+        }
+
+        function openImageUrlPrompt() {
+          const url = window.prompt('Pega la URL de la imagen:');
+          if (url && url.trim()) {
+            execEditorCommand('insertImage', url.trim());
+          }
+        }
+
+        function handleTemplateImageUpload(event) {
+          const file = event.target.files && event.target.files[0];
+          if (!file) return;
+          if (!file.type.startsWith('image/')) {
+            alert('Selecciona un archivo de imagen.');
+            event.target.value = '';
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            const editor = document.getElementById('templateEditorBody');
+            editor.focus();
+            // Insert a block image element at the current selection
+            document.execCommand('insertImage', false, e.target.result);
+          };
+          reader.readAsDataURL(file);
+          event.target.value = '';
+        }
+
+        // =========================================================
+        // PROPERTY PICKER
+        // =========================================================
+        function openPropertyPicker() {
+          document.getElementById('templatePropertyPicker').classList.remove('hidden');
+        }
+        function closePropertyPicker() {
+          document.getElementById('templatePropertyPicker').classList.add('hidden');
+        }
+        function insertSelectedProperties() {
+          const selected = Array.from(document.querySelectorAll('.template-prop-cb:checked'));
+          if (selected.length === 0) {
+            closePropertyPicker();
+            return;
+          }
+          const editor = document.getElementById('templateEditorBody');
+          const block = document.createElement('div');
+          block.style.cssText = 'margin:12px 0;padding:12px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;';
+
+          selected.forEach(cb => {
+            const { title, price, img, code, zone } = cb.dataset;
+            const item = document.createElement('div');
+            item.style.cssText = 'display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid #e2e8f0;';
+            item.innerHTML = `
+              <img src="${img}" alt="${title}" style="width:88px;height:66px;object-fit:cover;border-radius:6px;border:1px solid #e2e8f0;" />
+              <div>
+                <p style="margin:0;font-weight:600;font-size:13.5px;color:#0f172a;">${title}</p>
+                <p style="margin:2px 0 0;font-size:11.5px;color:#64748b;">${code} · ${zone}</p>
+                <p style="margin:2px 0 0;font-size:12.5px;color:#0f172a;font-weight:600;">${price}</p>
+              </div>
+            `;
+            block.appendChild(item);
+          });
+
+          // Remove trailing border on last item
+          const items = block.querySelectorAll('div');
+          if (items.length) items[items.length - 1].style.borderBottom = 'none';
+
+          editor.appendChild(block);
+          // Move caret after inserted block
+          const range = document.createRange();
+          range.selectNodeContents(editor);
+          range.collapse(false);
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+
+          document.querySelectorAll('.template-prop-cb').forEach(cb => cb.checked = false);
+          closePropertyPicker();
+        }
+
+        // =========================================================
+        // ATTACHMENTS
+        // =========================================================
+        function handleTemplateAttachments(event) {
+          const files = Array.from(event.target.files || []);
+          files.forEach(file => {
+            templateDraft.attachments.push({ name: file.name, size: file.size });
+          });
+          renderAttachments();
+          event.target.value = '';
+        }
+
+        function renderAttachments() {
+          const list = document.getElementById('templateAttachList');
+          const count = document.getElementById('templateAttachCount');
+          list.innerHTML = '';
+          const atts = templateDraft.attachments;
+
+          if (atts.length === 0) {
+            count.textContent = 'Sin archivos';
+            return;
+          }
+          count.textContent = `${atts.length} archivo${atts.length > 1 ? 's' : ''}`;
+
+          atts.forEach((att, i) => {
+            const row = document.createElement('div');
+            row.className = 'flex items-center justify-between bg-slate-50 border border-gray-200 rounded-lg px-3 py-1.5';
+            row.innerHTML = `
+              <div class="flex items-center gap-2 min-w-0">
+                <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 10-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/></svg>
+                <span class="text-[12px] text-[#0f172a] truncate">${escapeHtml(att.name)}</span>
+                <span class="text-[11px] text-slate-400 shrink-0">${formatBytes(att.size)}</span>
+              </div>
+              <button type="button" class="text-slate-400 hover:text-red-500 p-0.5" aria-label="Quitar adjunto">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+              </button>
+            `;
+            row.querySelector('button').onclick = () => {
+              templateDraft.attachments.splice(i, 1);
+              renderAttachments();
+            };
+            list.appendChild(row);
+          });
+        }
+
+        function formatBytes(bytes) {
+          if (!bytes) return '0 B';
+          const k = 1024;
+          const sizes = ['B', 'KB', 'MB', 'GB'];
+          const i = Math.floor(Math.log(bytes) / Math.log(k));
+          return (bytes / Math.pow(k, i)).toFixed(i === 0 ? 0 : 1) + ' ' + sizes[i];
+        }
+
+        function escapeHtml(str) {
+          return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+        }
+
+        // =========================================================
+        // EDITOR OPEN / CLOSE
+        // =========================================================
+        function openTemplateEditor(templateId) {
+          editingTemplateId = templateId || null;
+          const titleEl = document.getElementById('templateEditorTitle');
+          const editor = document.getElementById('templateEditorBody');
+          const errorEl = document.getElementById('templateEditorError');
+
+          errorEl.classList.add('hidden');
+          document.getElementById('templateEditorOverlay').classList.remove('hidden');
+          document.body.style.overflow = 'hidden';
+
+          if (editingTemplateId) {
+            const t = emailTemplates.find(x => x.id === editingTemplateId);
+            if (t) {
+              titleEl.textContent = 'Editar plantilla';
+              editor.innerHTML = t.html;
+              templateDraft = { html: t.html, attachments: [...t.attachments] };
+            }
+          } else {
+            titleEl.textContent = 'Nueva plantilla';
+            editor.innerHTML = '';
+            templateDraft = { html: '', attachments: [] };
+          }
+
+          renderAttachments();
+          closePropertyPicker();
+          setTimeout(() => editor.focus(), 50);
+        }
+
+        function closeTemplateEditor() {
+          document.getElementById('templateEditorOverlay').classList.add('hidden');
+          closeTemplateSaveModal();
+          document.body.style.overflow = '';
+        }
+
+        // =========================================================
+        // SAVE TEMPLATE MODAL
+        // =========================================================
+        function openTemplateSaveModal() {
+          // Validate there is content in the editor
+          const editor = document.getElementById('templateEditorBody');
+          const html = editor.innerHTML.trim();
+          const hasContent = html && html !== '<br>' && html !== '<div><br></div>';
+          const errorEl = document.getElementById('templateEditorError');
+
+          if (!hasContent) {
+            errorEl.textContent = 'Escribe el contenido de la plantilla antes de guardar.';
+            errorEl.classList.remove('hidden');
+            return;
+          }
+          errorEl.classList.add('hidden');
+
+          templateDraft.html = html;
+
+          // Pre-fill name if editing
+          const nameInput = document.getElementById('templateNameInput');
+          const saveErrorEl = document.getElementById('templateSaveError');
+          saveErrorEl.classList.add('hidden');
+
+          if (editingTemplateId) {
+            const t = emailTemplates.find(x => x.id === editingTemplateId);
+            if (t) {
+              nameInput.value = t.name;
+              saveTags = [...t.tags];
+            } else {
+              nameInput.value = '';
+              saveTags = [];
+            }
+          } else {
+            nameInput.value = '';
+            saveTags = [];
+          }
+
+          renderSaveTags();
+          document.getElementById('templateSaveOverlay').classList.remove('hidden');
+          setTimeout(() => nameInput.focus(), 50);
+        }
+
+        function closeTemplateSaveModal() {
+          document.getElementById('templateSaveOverlay').classList.add('hidden');
+          document.getElementById('templateSaveTagInput').value = '';
+        }
+
+        // =========================================================
+        // TAGS (save modal)
+        // =========================================================
+        function renderSaveTags() {
+          const container = document.getElementById('templateSaveTagsContainer');
+          container.innerHTML = '';
+          saveTags.forEach((tag, i) => {
+            const chip = document.createElement('span');
+            chip.className = 'inline-flex items-center gap-1 bg-[#d91670]/10 text-[#d91670] text-[11.5px] font-semibold rounded-full pl-2.5 pr-1 py-1';
+            chip.innerHTML = `
+              <span>${escapeHtml(tag)}</span>
+              <button type="button" class="hover:bg-[#d91670]/20 rounded-full p-0.5" aria-label="Quitar etiqueta">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+              </button>
+            `;
+            chip.querySelector('button').onclick = () => {
+              saveTags.splice(i, 1);
+              renderSaveTags();
+            };
+            container.appendChild(chip);
+          });
+        }
+
+        function addTemplateTag(tag) {
+          const input = document.getElementById('templateSaveTagInput');
+          const value = (tag !== undefined ? tag : input.value).trim();
+          if (!value) return;
+          // Avoid duplicates (case-insensitive)
+          if (saveTags.some(t => t.toLowerCase() === value.toLowerCase())) {
+            if (tag === undefined) input.value = '';
+            return;
+          }
+          saveTags.push(value);
+          renderSaveTags();
+          if (tag === undefined) input.value = '';
+        }
+
+        function handleTemplateTagKeydown(event) {
+          if (event.key === 'Enter') {
+            event.preventDefault();
+            addTemplateTag();
+          } else if (event.key === 'Backspace' && !event.target.value && saveTags.length) {
+            // Remove last tag on backspace when input is empty
+            saveTags.pop();
+            renderSaveTags();
+          }
+        }
+
+        // =========================================================
+        // PERSIST TEMPLATE
+        // =========================================================
+        function saveTemplate() {
+          const nameInput = document.getElementById('templateNameInput');
+          const name = nameInput.value.trim();
+          const saveErrorEl = document.getElementById('templateSaveError');
+
+          if (!name) {
+            saveErrorEl.textContent = 'El nombre de la plantilla es obligatorio.';
+            saveErrorEl.classList.remove('hidden');
+            nameInput.focus();
+            return;
+          }
+          saveErrorEl.classList.add('hidden');
+
+          const now = new Date().toISOString();
+
+          if (editingTemplateId) {
+            const idx = emailTemplates.findIndex(x => x.id === editingTemplateId);
+            if (idx !== -1) {
+              emailTemplates[idx] = {
+                ...emailTemplates[idx],
+                name,
+                tags: [...saveTags],
+                html: templateDraft.html,
+                attachments: [...templateDraft.attachments],
+                updatedAt: now,
+              };
+            }
+          } else {
+            emailTemplates.push({
+              id: 'tpl_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+              name,
+              tags: [...saveTags],
+              html: templateDraft.html,
+              attachments: [...templateDraft.attachments],
+              updatedAt: now,
+            });
+          }
+
+          renderTemplateCards();
+          closeTemplateSaveModal();
+          closeTemplateEditor();
+        }
+
+        // =========================================================
+        // TEMPLATE CARDS RENDERING
+        // =========================================================
+        function renderTemplateCards() {
+          const grid = document.getElementById('templateCardsGrid');
+          const emptyState = document.getElementById('templateEmptyState');
+          grid.innerHTML = '';
+
+          if (emailTemplates.length === 0) {
+            emptyState.classList.remove('hidden');
+            return;
+          }
+          emptyState.classList.add('hidden');
+
+          emailTemplates.forEach(t => {
+            const card = document.createElement('div');
+            card.className = 'template-card bg-white border border-gray-200 rounded-xl overflow-hidden flex flex-col';
+
+            const tagChips = t.tags.length
+              ? `<div class="flex flex-wrap gap-1 mt-1.5">${t.tags.map(tag =>
+                  `<span class="text-[10.5px] font-semibold text-[#d91670] bg-[#d91670]/10 rounded-full px-2 py-0.5">${escapeHtml(tag)}</span>`
+                ).join('')}</div>`
+              : '';
+
+            const attachInfo = t.attachments.length
+              ? `<span class="inline-flex items-center gap-1 text-[11px] text-slate-500">
+                   <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 10-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/></svg>
+                   ${t.attachments.length}
+                 </span>`
+              : '';
+
+            card.innerHTML = `
+              <div class="relative">
+                <div class="h-28 bg-slate-100 overflow-hidden">
+                  <div class="template-card-preview w-full h-full overflow-hidden pointer-events-none" style="transform:scale(1);">
+                    ${t.html || '<div class="flex items-center justify-center h-full text-[11px] text-slate-400">Sin contenido</div>'}
+                  </div>
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-white/10 to-transparent pointer-events-none"></div>
+              </div>
+              <div class="p-3 flex-1 flex flex-col">
+                <p class="text-[13px] font-bold text-[#0f172a] truncate" title="${escapeHtml(t.name)}">${escapeHtml(t.name)}</p>
+                <p class="text-[11px] text-slate-500 mt-0.5">Editada ${formatRelativeDate(t.updatedAt)}</p>
+                ${tagChips}
+                <div class="mt-auto pt-3 flex items-center justify-between">
+                  ${attachInfo || '<span></span>'}
+                  <div class="flex items-center gap-1">
+                    <button type="button" class="edit-tpl-btn text-[11.5px] font-bold text-slate-600 hover:text-[#0f172a] px-2 py-1 rounded-md hover:bg-slate-100">Editar</button>
+                    <button type="button" class="del-tpl-btn text-slate-400 hover:text-red-500 p-1 rounded-md hover:bg-red-50" aria-label="Eliminar plantilla">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `;
+
+            // Scale down the preview HTML
+            const preview = card.querySelector('.template-card-preview');
+            preview.style.transform = 'scale(0.35)';
+            preview.style.transformOrigin = 'top left';
+            preview.style.width = '285%';
+
+            card.querySelector('.edit-tpl-btn').onclick = () => openTemplateEditor(t.id);
+            card.querySelector('.del-tpl-btn').onclick = () => deleteTemplate(t.id);
+
+            grid.appendChild(card);
+          });
+        }
+
+        function deleteTemplate(id) {
+          const t = emailTemplates.find(x => x.id === id);
+          if (!t) return;
+          if (!confirm(`¿Eliminar la plantilla "${t.name}"? Esta acción no se puede deshacer.`)) return;
+          emailTemplates = emailTemplates.filter(x => x.id !== id);
+          renderTemplateCards();
+        }
+
+        function formatRelativeDate(iso) {
+          if (!iso) return '—';
+          const date = new Date(iso);
+          const diffMs = Date.now() - date.getTime();
+          const diffMins = Math.floor(diffMs / 60000);
+          if (diffMins < 1) return 'ahora';
+          if (diffMins < 60) return `hace ${diffMins} min`;
+          const diffHours = Math.floor(diffMins / 60);
+          if (diffHours < 24) return `hace ${diffHours} h`;
+          const diffDays = Math.floor(diffHours / 24);
+          if (diffDays < 30) return `hace ${diffDays} d`;
+          return date.toLocaleDateString('es-DO', { day: 'numeric', month: 'short' });
+        }
+
+        // =========================================================
+        // INIT
+        // =========================================================
+        document.addEventListener('DOMContentLoaded', () => {
+          renderTemplateCards();
+
+          // Close overlays on Escape
+          document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Escape') return;
+            const saveOverlay = document.getElementById('templateSaveOverlay');
+            const editorOverlay = document.getElementById('templateEditorOverlay');
+            if (!saveOverlay.classList.contains('hidden')) {
+              closeTemplateSaveModal();
+            } else if (!editorOverlay.classList.contains('hidden')) {
+              closeTemplateEditor();
+            }
+          });
+        });
+      </script>
+
+
+
+
+
+
+
+
+<!--- Email Composer Logic --->
+
+<script>
+        // =========================================================
+        // EMAIL COMPOSER — state
+        // =========================================================
+        const composerState = {
+          from: '',
+          to: [],          // [{ email, name }]
+          subject: '',
+          message: '',
+          attachments: [], // [{ name, size, type, dataUrl? , kind:'image'|'file' }]
+        };
+
+        // Saved contacts (would normally come from your DB)
+        const savedContacts = [
+          { name: 'Juan Rodríguez', email: 'juan.rodriguez@example.com' },
+          { name: 'María Pérez', email: 'maria.perez@example.com' },
+          { name: 'Carlos Gómez', email: 'carlos.gomez@example.com' },
+          { name: 'Ana Martínez', email: 'ana.martinez@example.com' },
+          { name: 'Luis Fernández', email: 'luis.fernandez@example.com' },
+          { name: 'Sofía Ramírez', email: 'sofia.ramirez@example.com' },
+        ];
+
+        // Persisted "from" names (localStorage)
+        const FROM_STORAGE_KEY = 'emailComposerFromNames';
+        function getSavedFromNames() {
+          try { return JSON.parse(localStorage.getItem(FROM_STORAGE_KEY) || '[]'); }
+          catch { return []; }
+        }
+        function saveFromNames(names) {
+          localStorage.setItem(FROM_STORAGE_KEY, JSON.stringify(names));
+        }
+
+        // =========================================================
+        // FROM: field
+        // =========================================================
+        function initComposerFrom() {
+          const input = document.getElementById('composerFromInput');
+          const clearBtn = document.getElementById('composerFromClear');
+          const saveBtn = document.getElementById('composerFromSaveBtn');
+          if (!input) return;
+
+          const saved = getSavedFromNames();
+          if (saved.length) input.value = saved[0];
+
+          input.addEventListener('input', () => {
+            composerState.from = input.value.trim();
+            clearBtn.classList.toggle('hidden', !input.value);
+          });
+
+          clearBtn.onclick = () => {
+            input.value = '';
+            composerState.from = '';
+            clearBtn.classList.add('hidden');
+            input.focus();
+          };
+
+          saveBtn.onclick = () => {
+            const name = input.value.trim();
+            if (!name) {
+              alert('Escribe un nombre de remitente antes de guardar.');
+              return;
+            }
+            const names = getSavedFromNames();
+            if (!names.includes(name)) {
+              names.unshift(name);
+              saveFromNames(names.slice(0, 10)); // keep last 10
+            }
+            alert(`Remitente "${name}" guardado.`);
+          };
+        }
+
+        // =========================================================
+        // TO: field — chips + dropdown with search
+        // =========================================================
+        function initComposerTo() {
+          const input = document.getElementById('composerToInput');
+          const chipsWrap = document.getElementById('composerToChips');
+          const dropdown = document.getElementById('composerToDropdown');
+          const contactsBtn = document.getElementById('composerToContactsBtn');
+          if (!input) return;
+
+          // Open dropdown on focus / typing
+          input.addEventListener('focus', () => renderToDropdown(input.value));
+          input.addEventListener('input', () => renderToDropdown(input.value));
+
+          // Close on outside click
+          document.addEventListener('click', (e) => {
+            if (!dropdown.contains(e.target) && !chipsWrap.contains(e.target) && e.target !== contactsBtn) {
+              dropdown.classList.add('hidden');
+            }
+          });
+
+          chipsWrap.addEventListener('click', (e) => {
+            if (e.target === chipsWrap) input.focus();
+          });
+
+                    // Opens the contacts picker modal
+          contactsBtn.onclick = (e) => {
+            e.stopPropagation();
+            dropdown.classList.add('hidden'); // dismiss the type-ahead dropdown first
+            openContactsPicker();
+          };
+        }
+
+        function renderToDropdown(query, forceOpen = false) {
+          const dropdown = document.getElementById('composerToDropdown');
+          const input = document.getElementById('composerToInput');
+          if (!dropdown || !input) return;
+
+          const q = (query || '').trim().toLowerCase();
+          const already = new Set(composerState.to.map(t => t.email.toLowerCase()));
+
+          const matches = savedContacts.filter(c => {
+            if (already.has(c.email.toLowerCase())) return false;
+            if (!q) return true;
+            return c.name.toLowerCase().includes(q) || c.email.toLowerCase().includes(q);
+          }).slice(0, 8);
+
+          // Add "use typed email" row if it looks like an email
+          const emailLike = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(q);
+
+          if (!matches.length && !emailLike) {
+            dropdown.classList.add('hidden');
+            return;
+          }
+
+          dropdown.innerHTML = '';
+
+          if (emailLike) {
+            const row = document.createElement('button');
+            row.type = 'button';
+            row.className = 'w-full text-left px-3 py-2 hover:bg-slate-50 flex items-center gap-2 border-b border-gray-100';
+            row.innerHTML = `
+              <svg class="w-4 h-4 text-[#d91670] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+              <span class="text-[12.5px] text-[#0f172a] truncate">Usar <span class="font-semibold">${escapeHtml(query.trim())}</span></span>
+            `;
+            row.onclick = (e) => {
+              e.stopPropagation();
+              addRecipient(query.trim());
+              input.value = '';
+              dropdown.classList.add('hidden');
+            };
+            dropdown.appendChild(row);
+          }
+
+          matches.forEach(c => {
+            const row = document.createElement('button');
+            row.type = 'button';
+            row.className = 'w-full text-left px-3 py-2 hover:bg-slate-50 flex items-center gap-2.5';
+            row.innerHTML = `
+              <div class="w-7 h-7 rounded-full bg-[#d91670]/10 text-[#d91670] text-[11px] font-bold flex items-center justify-center shrink-0">
+                ${escapeHtml(c.name.split(' ').map(p => p[0]).slice(0,2).join('').toUpperCase())}
+              </div>
+              <div class="min-w-0">
+                <p class="text-[12.5px] font-medium text-[#0f172a] truncate">${escapeHtml(c.name)}</p>
+                <p class="text-[11px] text-slate-500 truncate">${escapeHtml(c.email)}</p>
+              </div>
+            `;
+            row.onclick = (e) => {
+              e.stopPropagation();
+              addRecipient(c.email, c.name);
+              input.value = '';
+              dropdown.classList.add('hidden');
+            };
+            dropdown.appendChild(row);
+          });
+
+          dropdown.classList.remove('hidden');
+        }
+
+        function addRecipient(email, name = '') {
+          if (!email) return;
+          const normalized = email.trim();
+          if (composerState.to.some(t => t.email.toLowerCase() === normalized.toLowerCase())) {
+            document.getElementById('composerToInput').value = '';
+            return;
+          }
+          composerState.to.push({ email: normalized, name });
+          renderToChips();
+          document.getElementById('composerToInput').value = '';
+        }
+
+        function removeRecipient(index) {
+          composerState.to.splice(index, 1);
+          renderToChips();
+        }
+
+        function renderToChips() {
+          const wrap = document.getElementById('composerToChips');
+          const input = document.getElementById('composerToInput');
+          if (!wrap || !input) return;
+
+          // Remove existing chips (keep input)
+          Array.from(wrap.querySelectorAll('.to-chip')).forEach(el => el.remove());
+
+          composerState.to.forEach((r, i) => {
+            const chip = document.createElement('span');
+            chip.className = 'to-chip inline-flex items-center gap-1 bg-slate-100 text-[#0f172a] text-[12px] rounded-md pl-2 pr-1 py-1 max-w-full';
+            chip.innerHTML = `
+              <span class="truncate max-w-[160px]" title="${escapeHtml(r.email)}">${escapeHtml(r.name || r.email)}</span>
+              <button type="button" class="text-slate-400 hover:text-red-500 p-0.5 rounded" aria-label="Quitar">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+              </button>
+            `;
+            chip.querySelector('button').onclick = () => removeRecipient(i);
+            wrap.insertBefore(chip, input);
+          });
+
+          const countEl = document.getElementById('composerToCount');
+          if (countEl) {
+            const n = composerState.to.length;
+            countEl.textContent = n === 0
+              ? '0 destinatarios.'
+              : `${n} destinatario${n > 1 ? 's' : ''}.`;
+          }
+        }
+
+        function handleComposerToKeydown(event) {
+          const input = event.target;
+          const dropdown = document.getElementById('composerToDropdown');
+
+          if (event.key === 'Enter' || event.key === ',' || event.key === ';') {
+            event.preventDefault();
+            const val = input.value.trim();
+            if (!val) return;
+            const emailLike = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+            if (emailLike) {
+              addRecipient(val);
+              dropdown.classList.add('hidden');
+            } else if (/^[^\s@]+$/.test(val)) {
+              // partial — pick first dropdown match
+              const first = dropdown.querySelector('button');
+              if (first && !dropdown.classList.contains('hidden')) first.click();
+            }
+            return;
+          }
+
+          if (event.key === 'Backspace' && !input.value && composerState.to.length) {
+            composerState.to.pop();
+            renderToChips();
+            return;
+          }
+
+          if (event.key === 'Escape') {
+            dropdown.classList.add('hidden');
+          }
+        }
+
+        // =========================================================
+        // COMPOSER ATTACHMENTS (images + files)
+        // =========================================================
+        function handleComposerImages(event) {
+          const files = Array.from(event.target.files || []);
+          files.forEach(file => {
+            if (!file.type.startsWith('image/')) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+              composerState.attachments.push({
+                name: file.name,
+                size: file.size,
+                type: file.type,
+                dataUrl: e.target.result,
+                kind: 'image',
+              });
+              renderComposerAttachments();
+            };
+            reader.readAsDataURL(file);
+          });
+          event.target.value = '';
+        }
+
+        function handleComposerFiles(event) {
+          const files = Array.from(event.target.files || []);
+          files.forEach(file => {
+            composerState.attachments.push({
+              name: file.name,
+              size: file.size,
+              type: file.type,
+              kind: 'file',
+            });
+          });
+          renderComposerAttachments();
+          event.target.value = '';
+        }
+
+        function removeComposerAttachment(index) {
+          composerState.attachments.splice(index, 1);
+          renderComposerAttachments();
+        }
+
+        function renderComposerAttachments() {
+          const list = document.getElementById('composerAttachments');
+          if (!list) return;
+          list.innerHTML = '';
+          if (!composerState.attachments.length) return;
+
+          composerState.attachments.forEach((att, i) => {
+            const row = document.createElement('div');
+            row.className = 'flex items-center gap-2.5 bg-slate-50 border border-gray-200 rounded-lg px-2.5 py-1.5';
+
+            if (att.kind === 'image' && att.dataUrl) {
+              row.innerHTML = `
+                <img src="${att.dataUrl}" class="w-9 h-9 rounded object-cover border border-gray-200 shrink-0" alt="" />
+                <div class="min-w-0 flex-1">
+                  <p class="text-[12px] text-[#0f172a] truncate">${escapeHtml(att.name)}</p>
+                  <p class="text-[11px] text-slate-500">Imagen · ${formatBytes(att.size)}</p>
+                </div>
+                <button type="button" class="text-slate-400 hover:text-red-500 p-0.5" aria-label="Quitar">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+              `;
+            } else {
+              row.innerHTML = `
+                <div class="w-9 h-9 rounded bg-white border border-gray-200 flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <p class="text-[12px] text-[#0f172a] truncate">${escapeHtml(att.name)}</p>
+                  <p class="text-[11px] text-slate-500">${formatBytes(att.size)}</p>
+                </div>
+                <button type="button" class="text-slate-400 hover:text-red-500 p-0.5" aria-label="Quitar">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+              `;
+            }
+
+            row.querySelector('button').onclick = () => removeComposerAttachment(i);
+            list.appendChild(row);
+          });
+        }
+
+        // =========================================================
+        // SAVE COMPOSER AS TEMPLATE
+        // =========================================================
+                function saveComposerAsTemplate() {
+          const subject = document.getElementById('composerSubject').value.trim();
+          const bodyEl = document.getElementById('composerMessage');
+          const bodyHtml = bodyEl ? bodyEl.innerHTML.trim() : '';
+
+          // Treat editor as "empty" if it only has placeholder markup
+          const hasBody = bodyHtml &&
+            bodyHtml !== '<br>' &&
+            bodyHtml !== '<div><br></div>' &&
+            bodyHtml !== '<p><br></p>';
+
+          if (!subject && !hasBody) {
+            alert('Escribe un asunto o mensaje antes de guardar como plantilla.');
+            return;
+          }
+
+          // Build template HTML — the rich body is already HTML, so keep it as-is
+          const htmlParts = [];
+
+          if (hasBody) {
+            htmlParts.push(bodyHtml);
+          }
+
+          // Inline images that were added via the "Adjuntar imagen" button
+          // (these are attachments, not body images). Body images are already
+          // embedded inside bodyHtml above and don't need to be re-appended.
+          const imageAtts = composerState.attachments.filter(a => a.kind === 'image' && a.dataUrl);
+          if (imageAtts.length) {
+            htmlParts.push('<div>');
+            imageAtts.forEach(a => {
+              htmlParts.push(`<img src="${a.dataUrl}" alt="${escapeHtml(a.name)}" />`);
+            });
+            htmlParts.push('</div>');
+          }
+
+          // Plain-file attachments — rendered as a metadata block
+          const fileAtts = composerState.attachments.filter(a => a.kind === 'file');
+          if (fileAtts.length) {
+            htmlParts.push('<div style="margin-top:12px;padding:10px;border:1px solid #e2e8f0;border-radius:8px;background:#f8fafc;">');
+            htmlParts.push('<p style="margin:0 0 6px;font-size:12px;font-weight:700;color:#0f172a;">Archivos adjuntos</p>');
+            fileAtts.forEach(a => {
+              htmlParts.push(`<p style="margin:2px 0;font-size:12px;color:#475569;">📎 ${escapeHtml(a.name)} (${formatBytes(a.size)})</p>`);
+            });
+            htmlParts.push('</div>');
+          }
+
+          const html = htmlParts.join('') || '<p></p>';
+
+          // Load into the template editor modal
+          openTemplateEditor();
+          const editor = document.getElementById('templateEditorBody');
+          editor.innerHTML = html;
+          templateDraft.html = html;
+          templateDraft.attachments = composerState.attachments
+            .filter(a => a.kind === 'file')
+            .map(a => ({ name: a.name, size: a.size }));
+          renderAttachments();
+
+          // Prefill the template name from the subject once the save modal opens
+          if (subject) {
+            setTimeout(() => {
+              const nameInput = document.getElementById('templateNameInput');
+              if (nameInput) nameInput.value = subject;
+            }, 100);
+          }
+        }
+        
+        
+        
+
+                // =========================================================
+        // COMPOSER INIT
+        // =========================================================
+        function initComposer() {
+          if (!document.getElementById('composerFromInput')) return;
+          initComposerFrom();
+          initComposerTo();
+          renderToChips();
+          renderComposerAttachments();
+
+          const subjectEl = document.getElementById('composerSubject');
+          const messageEl = document.getElementById('composerMessage');
+          if (subjectEl) subjectEl.addEventListener('input', () => { composerState.subject = subjectEl.value; });
+          if (messageEl) messageEl.addEventListener('input', () => { composerState.message = messageEl.innerHTML; });
+        }
+        
+        
+        
+        
+                // =========================================================
+        // COMPOSER RICH EDITOR
+        // =========================================================
+        function composerExec(cmd, val) {
+          const body = document.getElementById('composerMessage');
+          if (!body) return;
+          body.focus();
+          // For foreground/background colors, use styleWithCSS so the
+          // resulting HTML uses <span style> instead of deprecated <font>
+          if (cmd === 'foreColor' || cmd === 'hiliteColor') {
+            try { document.execCommand('styleWithCSS', false, true); } catch (_) {}
+          }
+          document.execCommand(cmd, false, val ?? null);
+          composerState.message = body.innerHTML;
+        }
+
+        function composerInsertLink() {
+          const body = document.getElementById('composerMessage');
+          if (!body) return;
+          body.focus();
+
+          const sel = window.getSelection();
+          const selectedText = sel && sel.toString().trim();
+          const url = window.prompt('URL del enlace:', 'https://');
+          if (!url) return;
+
+          if (selectedText) {
+            document.execCommand('createLink', false, url);
+          } else {
+            // No selection → insert the URL as the link text
+            document.execCommand(
+              'insertHTML',
+              false,
+              `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(url)}</a>`
+            );
+          }
+          composerState.message = body.innerHTML;
+        }
+
+        function handleComposerBodyImage(event) {
+          const file = event.target.files && event.target.files[0];
+          if (!file) return;
+          if (!file.type.startsWith('image/')) {
+            alert('Selecciona un archivo de imagen.');
+            event.target.value = '';
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            const body = document.getElementById('composerMessage');
+            body.focus();
+            document.execCommand('insertImage', false, e.target.result);
+            composerState.message = body.innerHTML;
+          };
+          reader.readAsDataURL(file);
+          event.target.value = '';
+        }
+
+        function composerInsertImageUrl() {
+          const body = document.getElementById('composerMessage');
+          if (!body) return;
+          const url = window.prompt('URL de la imagen:');
+          if (!url || !url.trim()) return;
+          body.focus();
+          document.execCommand('insertImage', false, url.trim());
+          composerState.message = body.innerHTML;
+        }
+
+        function composerInsertButton() {
+          const body = document.getElementById('composerMessage');
+          if (!body) return;
+
+          const label = window.prompt('Texto del botón:', 'Ver propiedad');
+          if (label === null) return;
+          const url = window.prompt('URL del botón:', 'https://');
+          if (url === null) return;
+
+          const safeLabel = escapeHtml(label || 'Ver más');
+          const safeUrl = escapeHtml(url || '#');
+          const bg = '#d91670';
+
+          // Inline styles — email-safe
+          const html = `
+            <p style="text-align:center;margin:14px 0;">
+              <a href="${safeUrl}" target="_blank" rel="noopener"
+                 style="display:inline-block;background:${bg};color:#ffffff;font-weight:700;font-size:13px;text-decoration:none;padding:10px 18px;border-radius:8px;">
+                ${safeLabel}
+              </a>
+            </p>
+            <p><br></p>
+          `;
+          body.focus();
+          document.execCommand('insertHTML', false, html);
+          composerState.message = body.innerHTML;
+        }
+        
+       
+       
+       
+       
+       
+       
+               // =========================================================
+        // CONTACTS PICKER MODAL
+        // =========================================================
+        let contactsPickerSelection = new Set(); // emails selected in the modal
+
+        function openContactsPicker() {
+          contactsPickerSelection = new Set();
+          document.getElementById('contactsPickerSearch').value = '';
+          document.getElementById('contactsPickerOverlay').classList.remove('hidden');
+          document.body.style.overflow = 'hidden';
+          renderContactsPickerList();
+          setTimeout(() => document.getElementById('contactsPickerSearch').focus(), 50);
+        }
+
+        function closeContactsPicker() {
+          document.getElementById('contactsPickerOverlay').classList.add('hidden');
+          document.body.style.overflow = '';
+        }
+
+        function renderContactsPickerList() {
+          const list = document.getElementById('contactsPickerList');
+          const searchInput = document.getElementById('contactsPickerSearch');
+          const clearBtn = document.getElementById('contactsPickerSearchClear');
+          const countEl = document.getElementById('contactsPickerCount');
+          if (!list) return;
+
+          const q = (searchInput.value || '').trim().toLowerCase();
+          clearBtn.classList.toggle('hidden', !q);
+
+          // Already-added recipients (to avoid duplicates)
+          const already = new Set(composerState.to.map(t => t.email.toLowerCase()));
+
+          const filtered = savedContacts.filter(c => {
+            if (!q) return true;
+            return c.name.toLowerCase().includes(q) || c.email.toLowerCase().includes(q);
+          });
+
+          list.innerHTML = '';
+
+          // ---- Empty state: no contacts registered at all ----
+          if (savedContacts.length === 0) {
+            list.innerHTML = `
+              <div class="flex flex-col items-center justify-center text-center py-12 px-4">
+                <div class="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center mb-3">
+                  <svg class="w-6 h-6 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                  </svg>
+                </div>
+                <p class="text-[13.5px] font-semibold text-[#0f172a]">No hay contactos registrados</p>
+                <p class="text-[12px] text-slate-500 mt-1">Agrega contactos en tu agenda para usarlos aquí.</p>
+              </div>
+            `;
+            countEl.textContent = '0 seleccionados';
+            return;
+          }
+
+          // ---- No matches for search ----
+          if (filtered.length === 0) {
+            list.innerHTML = `
+              <div class="flex flex-col items-center justify-center text-center py-10 px-4">
+                <div class="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center mb-3">
+                  <svg class="w-6 h-6 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                  </svg>
+                </div>
+                <p class="text-[13px] font-semibold text-[#0f172a]">Sin resultados</p>
+                <p class="text-[12px] text-slate-500 mt-1">No encontramos contactos que coincidan con "<span class="font-medium">${escapeHtml(q)}</span>".</p>
+              </div>
+            `;
+            countEl.textContent = `${contactsPickerSelection.size} seleccionado${contactsPickerSelection.size === 1 ? '' : 's'}`;
+            return;
+          }
+
+          // ---- List of contacts ----
+          filtered.forEach(c => {
+            const isSelected = contactsPickerSelection.has(c.email);
+            const isAdded = already.has(c.email.toLowerCase());
+
+            const row = document.createElement('label');
+            row.className = `flex items-center gap-3 px-2.5 py-2 rounded-lg cursor-pointer transition-colors ${
+              isAdded ? 'opacity-50 cursor-not-allowed bg-slate-50' :
+              isSelected ? 'bg-[#d91670]/5 ring-1 ring-[#d91670]/30' :
+              'hover:bg-slate-50'
+            }`;
+
+            const initials = c.name.split(' ').map(p => p[0]).slice(0, 2).join('').toUpperCase();
+
+            row.innerHTML = `
+              <input
+                type="checkbox"
+                class="rounded border-gray-300 text-[#d91670] focus:ring-[#d91670] shrink-0"
+                ${isSelected ? 'checked' : ''}
+                ${isAdded ? 'disabled' : ''}
+                data-email="${escapeHtml(c.email)}"
+              />
+              <div class="w-8 h-8 rounded-full bg-[#d91670]/10 text-[#d91670] text-[11px] font-bold flex items-center justify-center shrink-0">
+                ${escapeHtml(initials)}
+              </div>
+              <div class="min-w-0 flex-1">
+                <p class="text-[13px] font-medium text-[#0f172a] truncate">${escapeHtml(c.name)}</p>
+                <p class="text-[11.5px] text-slate-500 truncate">${escapeHtml(c.email)}</p>
+              </div>
+              ${isAdded ? '<span class="text-[10.5px] font-semibold text-slate-400 shrink-0">Ya agregado</span>' : ''}
+            `;
+
+            const cb = row.querySelector('input[type="checkbox"]');
+            if (!isAdded) {
+              cb.addEventListener('change', () => {
+                if (cb.checked) contactsPickerSelection.add(c.email);
+                else contactsPickerSelection.delete(c.email);
+                updateContactsPickerCount();
+                // Re-render just the highlight without losing scroll
+                row.className = `flex items-center gap-3 px-2.5 py-2 rounded-lg cursor-pointer transition-colors ${
+                  cb.checked ? 'bg-[#d91670]/5 ring-1 ring-[#d91670]/30' : 'hover:bg-slate-50'
+                }`;
+              });
+            }
+
+            list.appendChild(row);
+          });
+
+          updateContactsPickerCount();
+        }
+
+        function updateContactsPickerCount() {
+          const el = document.getElementById('contactsPickerCount');
+          if (!el) return;
+          const n = contactsPickerSelection.size;
+          el.textContent = `${n} seleccionado${n === 1 ? '' : 's'}`;
+        }
+
+        function confirmContactsPicker() {
+          if (contactsPickerSelection.size === 0) {
+            closeContactsPicker();
+            return;
+          }
+          contactsPickerSelection.forEach(email => {
+            const contact = savedContacts.find(c => c.email === email);
+            addRecipient(email, contact ? contact.name : '');
+          });
+          closeContactsPicker();
+          document.getElementById('composerToInput').focus();
+        }
+       
+       
+       
+   // ✅ ADD THIS LINE
+   
+   document.addEventListener('DOMContentLoaded', initComposer);
+       
+</script>
+
+
+
+
+
+
+
+
+<!-- Script for Live BLOG Interactive Demo -->
+<script>
+  // --- Blog Activation Toggle Logic ---
+  let isBlogActive = true;
+
+  function toggleBlogSection() {
+    isBlogActive = !isBlogActive;
+    
+    const toggleBtn = document.getElementById('blog-toggle-btn');
+    const toggleKnob = document.getElementById('blog-toggle-knob');
+    const statusBadge = document.getElementById('blog-status-badge');
+
+    if (isBlogActive) {
+      // Turn ON
+      toggleBtn.classList.add('bg-[#df1783]');
+      toggleBtn.classList.remove('bg-slate-200');
+      toggleBtn.setAttribute('aria-checked', 'true');
+      
+      toggleKnob.classList.add('translate-x-5');
+      toggleKnob.classList.remove('translate-x-0');
+      
+      statusBadge.classList.remove('hidden');
+      
+      // Optional: You can add logic here to actually show the blog section on your live website
+      // e.g., document.getElementById('public-blog-section').classList.remove('hidden');
+    } else {
+      // Turn OFF
+      toggleBtn.classList.remove('bg-[#df1783]');
+      toggleBtn.classList.add('bg-slate-200');
+      toggleBtn.setAttribute('aria-checked', 'false');
+      
+      toggleKnob.classList.remove('translate-x-5');
+      toggleKnob.classList.add('translate-x-0');
+      
+      statusBadge.classList.add('hidden');
+      
+      // Optional: Logic to hide the blog section
+      // e.g., document.getElementById('public-blog-section').classList.add('hidden');
+    }
+  }
+
+  // Function to safely escape HTML and prevent XSS in the demo
+  function escapeHTML(str) {
+    return str.replace(/[&<>'"]/g, 
+      tag => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        "'": '&#39;',
+        '"': '&quot;'
+      }[tag] || tag)
+    );
+  }
+
+  // Function to format basic markdown (Headers, Lists, Bold) into HTML for the preview
+  function parseMarkdown(text) {
+    let html = escapeHTML(text);
+    
+    // Headers
+    html = html.replace(/^### (.*$)/gim, '<h3 class="text-[18px] font-bold text-slate-900 mt-6 mb-2">$1</h3>');
+    html = html.replace(/^## (.*$)/gim, '<h2 class="text-[22px] font-bold text-slate-900 mt-6 mb-2">$1</h2>');
+    
+    // Bold
+    html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    
+    // Lists (Unordered)
+    html = html.replace(/^\* (.*$)/gim, '<li class="ml-4 list-disc pl-1">$1</li>');
+    html = html.replace(/^- (.*$)/gim, '<li class="ml-4 list-disc pl-1">$1</li>');
+    
+    // Lists (Ordered)
+    html = html.replace(/^\d+\. (.*$)/gim, '<li class="ml-4 list-decimal pl-1">$1</li>');
+    
+    // Wrap lists in <ul> or <ol>
+    html = html.replace(/(<li class="ml-4 list-disc pl-1">.*<\/li>)/s, '<ul class="my-4 space-y-1">$1</ul>');
+    html = html.replace(/(<li class="ml-4 list-decimal pl-1">.*<\/li>)/s, '<ol class="my-4 space-y-1">$1</ol>');
+
+    // Paragraphs
+    html = html.split('\n\n').map(paragraph => {
+      if (!paragraph.trim().startsWith('<h') && !paragraph.trim().startsWith('<ul') && !paragraph.trim().startsWith('<ol') && paragraph.trim() !== '') {
+        return `<p>${paragraph.replace(/\n/g, '<br>')}</p>`;
+      }
+      return paragraph;
+    }).join('');
+
+    return html;
+  }
+
+  // Function to update the preview
+  function updateBlogPreview() {
+    const titleInput = document.getElementById('blog-title-input');
+    const contentInput = document.getElementById('blog-content-input');
+    const tagsInput = document.getElementById('blog-tags-input');
+    const slugInput = document.getElementById('blog-slug-input');
+
+    // Update Title
+    document.getElementById('preview-title').innerText = titleInput.value || "Título del artículo";
+    
+    // Update Slug
+    document.getElementById('preview-slug').innerText = slugInput.value || "url-del-articulo";
+    
+    // Update Content
+    document.getElementById('preview-content').innerHTML = parseMarkdown(contentInput.value);
+
+    // Update Tags
+    const tagsContainer = document.getElementById('preview-tags');
+    tagsContainer.innerHTML = '';
+    if (tagsInput.value.trim()) {
+      tagsInput.value.split(',').forEach(tag => {
+        if(tag.trim()) {
+          const span = document.createElement('span');
+          span.className = 'text-[10px] font-bold uppercase tracking-wider text-[#df1783] bg-[#fdf2f8] px-2.5 py-1 rounded-md';
+          span.innerText = tag.trim();
+          tagsContainer.appendChild(span);
+        }
+      });
+    }
+  }
+
+  // Listen for input changes to update live
+  document.getElementById('blog-title-input').addEventListener('input', updateBlogPreview);
+  document.getElementById('blog-content-input').addEventListener('input', updateBlogPreview);
+  document.getElementById('blog-tags-input').addEventListener('input', updateBlogPreview);
+  document.getElementById('blog-slug-input').addEventListener('input', updateBlogPreview);
+
+  // Simulate AI Generation
+  function generateBlogContent() {
+    const btn = event.currentTarget;
+    const originalText = btn.innerHTML;
+    
+    // Show loading state
+    btn.innerHTML = `<svg class="w-3.5 h-3.5 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Generando...`;
+    btn.disabled = true;
+
+    // Simulate API delay
+    setTimeout(() => {
+      document.getElementById('blog-title-input').value = "5 Razones para Invertir en Punta Cana este 2024";
+      document.getElementById('blog-slug-input').value = "razones-invertir-punta-cana-2024";
+      document.getElementById('blog-content-input').value = `Punta Cana se ha consolidado como el destino turístico número uno del Caribe. Para los inversores, esto representa una oportunidad única de adquirir propiedades con alta rentabilidad.
+
+### El auge del turismo
+El aeropuerto internacional de Punta Cana recibe millones de visitantes al año. Esta afluencia constante garantiza una demanda sólida para el alquiler vacacional.
+
+### Rentabilidad asegurada
+Los estudios muestran que los apartamentos y villas en zonas como Bávaro y Cap Cana generan retornos anuales de entre el 8% y 12% en dólares.
+
+*   **Seguridad jurídica:** Ley de Confotur.
+*   **Infraestructura de primer nivel.**
+*   **Plusvalía acelerada.**
+
+No esperes más para asegurar tu lugar en el paraíso.`;
+      document.getElementById('blog-tags-input').value = "Punta Cana, Inversión, Turismo, Caribe";
+      
+      // Update UI
+      updateBlogPreview();
+      
+      // Reset button
+      btn.innerHTML = originalText;
+      btn.disabled = false;
+    }, 1500);
+  }
+
+  // Initialize preview on load
+  updateBlogPreview();
+</script>
+
+
+
+ 
+ 
+ 
+ <script>
+<!-- HELPDESK INTEGRATION -->
+  // --- HelpDesk Integration Logic ---
+
+  function validateHelpdeskUrl() {
+    const input = document.getElementById('helpdesk-url-input');
+    const errorMsg = document.getElementById('helpdesk-error-msg');
+    const rawUrl = input.value.trim();
+    const btn = event.currentTarget;
+
+    // 1. Reset visual state
+    errorMsg.classList.add('hidden');
+    input.classList.remove('border-red-500', 'focus:ring-red-500', 'focus:border-red-500');
+    
+    if (!rawUrl) {
+      showHelpdeskError("Por favor, ingresa un código.");
+      return;
+    }
+
+    // 2. Show loading state on button
+    const originalText = btn.innerHTML;
+    btn.innerHTML = `<svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Validando...`;
+    btn.disabled = true;
+
+    // 3. Simulate network request
+    setTimeout(() => {
+      try {
+        // Parse URL (adds https:// if missing)
+        const urlObj = new URL(rawUrl.startsWith('http') ? rawUrl : `https://${rawUrl}`);
+        const hostname = urlObj.hostname.toLowerCase();
+
+        // 4. STRICT DOMAIN VALIDATION
+        // We check if it ends with the domain (allows subdomains like app.helpdesk.icu)
+        // OR if it is exactly the domain (without subdomain)
+        const isHelpdesk = hostname === 'helpdesk.icu' || hostname.endsWith('.helpdesk.icu');
+        const isAnychat = hostname === 'anychat.one' || hostname.endsWith('.anychat.one');
+        
+        const isAllowed = isHelpdesk || isAnychat;
+
+        if (isAllowed) {
+          // --- SUCCESS ---
+          
+          // Inject URL into iframe
+          document.getElementById('helpdesk-iframe').src = urlObj.href;
+          
+          // Swap UI States
+          document.getElementById('helpdesk-locked-state').classList.add('hidden');
+          document.getElementById('helpdesk-unlocked-state').classList.remove('hidden');
+          
+          // Show the disconnect button in the page header
+          document.getElementById('header-disconnect-btn').classList.remove('hidden');
+          
+        } else {
+          // --- FAILED (Invalid Domain) ---
+          showHelpdeskError("Dominio no autorizado. Solo se permiten URLs de <strong>helpdesk.icu</strong> o <strong>anychat.one</strong>.");
+          resetHelpdeskButton(btn, originalText);
+        }
+      } catch (e) {
+        // --- FAILED (Invalid URL format) ---
+        showHelpdeskError("Por favor ingresa una URL válida (ej. https://app.helpdesk.icu).");
+        resetHelpdeskButton(btn, originalText);
+      }
+    }, 800); // 0.8s delay for realism
+  }
+
+  function showHelpdeskError(message) {
+    const input = document.getElementById('helpdesk-url-input');
+    const errorMsg = document.getElementById('helpdesk-error-msg');
+    
+    errorMsg.innerHTML = message;
+    errorMsg.classList.remove('hidden');
+    
+    // Highlight input red
+    input.classList.add('border-red-500', 'focus:ring-red-500', 'focus:border-red-500');
+    
+    // Shake animation
+    input.classList.add('animate-shake');
+    setTimeout(() => input.classList.remove('animate-shake'), 500);
+  }
+
+  function resetHelpdeskButton(btn, originalText) {
+    btn.innerHTML = originalText;
+    btn.disabled = false;
+  }
+
+  function logoutHelpdesk() {
+    // 1. Clear iframe to stop background connections
+    document.getElementById('helpdesk-iframe').src = 'about:blank';
+    
+    // 2. Swap UI States back to locked
+    document.getElementById('helpdesk-unlocked-state').classList.add('hidden');
+    document.getElementById('helpdesk-locked-state').classList.remove('hidden');
+    
+    // 3. Hide the disconnect button in the header
+    document.getElementById('header-disconnect-btn').classList.add('hidden');
+    
+    // 4. Clear the input field
+    document.getElementById('helpdesk-url-input').value = '';
+    
+    // 5. Reset the connect button
+    const btn = document.querySelector('button[onclick="validateHelpdeskUrl()"]');
+    btn.innerHTML = `<i data-lucide="headset" class="w-4 h-4 text-[#fff] shrink-0"></i> Conectar Cuenta`;
+    btn.disabled = false;
+    
+    // 6. Re-initialize Lucide icons (if using them)
+    if (typeof lucide !== 'undefined') {
+      lucide.createIcons();
+    }
+  }
+  </script>
+ 
+ 
+ 
+ 
+</body>
+</html>
